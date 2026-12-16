@@ -18,7 +18,10 @@ const { addItem } = useCart()
       <img :src="product.image" :alt="product.title" />
       <h2>{{ product.title }}</h2>
     </NuxtLink>
-    <p class="price">${{ product.price }}</p>
+    <div class="card-footer">
+      <span class="category">{{ product.category }}</span>
+      <p class="price">${{ product.price }}</p>
+    </div>
   </article>
 </template>
 
@@ -26,14 +29,12 @@ const { addItem } = useCart()
 .product-card {
   box-sizing: border-box;
   display: flex;
-    width: 100%;
-    max-width: 320px;
-    min-width: 0;
-    aspect-ratio: 1 / 1;
-    height: auto;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
   flex-direction: column;
-  justify-self: center;
-  padding: 20px;
+  justify-self: stretch;
+  padding: clamp(12px, 1.5vw, 20px);
   border: 1px solid #ddd;
   border-radius: 10px;
   color: #333;
@@ -60,14 +61,15 @@ const { addItem } = useCart()
 
 .product-link img {
   width: 100%;
-  height: 180px;
-  flex: 0 0 180px;
+  height: clamp(90px, 10vw, 200px);
+  flex: 0 0 clamp(90px, 10vw, 200px);
   object-fit: contain;
 }
 
 .product-link h2 {
   display: -webkit-box;
   min-height: 2.8em;
+  margin: 4px 0;
   overflow: hidden;
   font-size: 1rem;
   line-height: 1.4;
@@ -75,12 +77,30 @@ const { addItem } = useCart()
   -webkit-line-clamp: 2;
 }
 
-.price {
+.card-footer {
+  display: flex;
   margin-top: auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.category {
+  min-width: 0;
+  overflow: hidden;
+  color: #777;
+  font-size: 0.875rem;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.price {
+  margin: 0;
   color: #000000;
   font-weight: bold;
-  margin-top: auto;
   text-align: right;
+  white-space: nowrap;
 }
 
 .add-to-cart {
@@ -95,5 +115,12 @@ const { addItem } = useCart()
 
 .add-to-cart:hover {
   background: #0b5523;
+}
+
+@media (max-width: 480px) {
+  .product-link img {
+    height: clamp(70px, 25vw, 120px);
+    flex-basis: clamp(70px, 25vw, 120px);
+  }
 }
 </style>

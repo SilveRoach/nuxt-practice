@@ -44,7 +44,7 @@ const filteredProducts = computed(() => {
 
 <style scoped>
 .container {
-  padding: 30px;
+  padding: 120px;
 }
 
 .product-page {
@@ -70,21 +70,27 @@ const filteredProducts = computed(() => {
 
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
   box-sizing: border-box;
-  padding: 0 32px;
+  padding: 20px 5%;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 480px) {
   .product-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

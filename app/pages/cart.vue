@@ -9,19 +9,35 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
 
   <section class="cart-page">
 
-    <p v-if="!items.length">ยังไม่มีสินค้าในตะกร้า</p>
+    <p v-if="!items.length" class="empty-cart">ยังไม่มีสินค้าในตะกร้า</p>
 
     <template v-else>
+      <div class="cart-header">
+        <span>สินค้า</span>
+        <span>ราคา</span>
+        <span>จำนวน</span>
+        <span>รวม</span>
+      </div>
+
       <div class="cart-items">
         <article v-for="item in items" :key="item.id" class="cart-item">
-          <img :src="item.image" :alt="item.title" />
+          <div class="product-info">
+            <img :src="item.image" :alt="item.title" />
+            <div>
+              <NuxtLink :to="`/products/${item.id}`" class="item-title">
+                {{ item.title }}
+              </NuxtLink>
+              <p class="category">{{ item.category }}</p>
+            </div>
+          </div>
 
-          <div class="item-info">
-            <NuxtLink :to="`/products/${item.id}`" class="item-title">
-              {{ item.title }}
-            </NuxtLink>
-            <p>${{ item.price.toFixed(2) }} ต่อชิ้น</p>
+          <div class="cart-cell unit-price">
+            <span class="mobile-label">ราคา</span>
+            <span>${{ item.price.toFixed(2) }}</span>
+          </div>
 
+          <div class="cart-cell quantity-cell">
+            <span class="mobile-label">จำนวน</span>
             <div class="quantity-controls">
               <button
                 type="button"
@@ -41,7 +57,8 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
             </div>
           </div>
 
-          <div class="item-total">
+          <div class="cart-cell item-total">
+            <span class="mobile-label">รวม</span>
             <strong>${{ (item.price * item.quantity).toFixed(2) }}</strong>
             <button
               type="button"
@@ -61,9 +78,17 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
 
 <style scoped>
 .cart-page {
-  max-width: 900px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 30px;
+}
+
+.empty-cart {
+  display: grid;
+  min-height: 50vh;
+  margin: 0;
+  place-items: center;
+  text-align: center;
 }
 
 .cart-items {
@@ -71,24 +96,47 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
   gap: 16px;
 }
 
+.cart-header,
 .cart-item {
-  display: flex;
+  display: grid;
+  grid-template-columns:
+    minmax(200px, 2fr)
+    minmax(90px, 0.8fr)
+    minmax(130px, 1fr)
+    minmax(110px, 0.9fr);
+  gap: 16px;
   align-items: center;
+}
+
+.cart-header {
+  padding: 0 16px;
+  color: #555;
+  font-weight: bold;
+}
+
+.cart-header span:last-child {
+  text-align: right;
+}
+
+.cart-item {
   gap: 20px;
   padding: 16px;
   border: 1px solid #ddd;
   border-radius: 10px;
 }
 
-.cart-item img {
+.product-info {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+}
+
+.product-info img {
   width: 90px;
   height: 90px;
   flex: 0 0 90px;
   object-fit: contain;
-}
-
-.item-info {
-  flex: 1;
 }
 
 .item-title {
@@ -96,8 +144,18 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
   font-weight: bold;
 }
 
-.item-info p {
+.category {
+  margin: 8px 0 0;
   color: #666;
+}
+
+.cart-cell {
+  display: flex;
+  align-items: center;
+}
+
+.unit-price {
+  white-space: nowrap;
 }
 
 .quantity-controls {
@@ -117,9 +175,9 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
 }
 
 .item-total {
-  display: grid;
-  justify-items: end;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
 }
 
 .remove-button {
@@ -129,6 +187,10 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
   cursor: pointer;
 }
 
+.mobile-label {
+  display: none;
+}
+
 .cart-total {
   margin-top: 24px;
   text-align: right;
@@ -136,23 +198,40 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
   font-weight: bold;
 }
 
-@media (max-width: 600px) {
-  .cart-item {
-    flex-wrap: wrap;
-    gap: 12px;
+@media (max-width: 760px) {
+  .cart-header {
+    display: none;
   }
 
-  .cart-item img {
+  .cart-item {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .product-info img {
     width: 64px;
     height: 64px;
     flex-basis: 64px;
   }
 
-  .item-total {
-    width: 100%;
-    grid-auto-flow: column;
+  .cart-cell {
     justify-content: space-between;
+  }
+
+  .mobile-label {
+    display: inline;
+    color: #666;
+  }
+
+  .item-total {
+    flex-direction: row;
     align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .item-total {
+    flex-wrap: wrap;
   }
 }
 </style>

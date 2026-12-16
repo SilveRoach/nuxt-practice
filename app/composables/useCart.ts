@@ -1,6 +1,7 @@
 export interface CartProduct {
   id: number
   title: string
+  category: string
   image: string
   price: number
 }
