@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { CartItem } from '~/composables/useCart'
 
-const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
+const { items, itemCount, totalPrice, removeItem, updateQuantity, clearCart } = useCart()
+const { add: addToast } = useToast()
 
 const itemToRemove = ref<CartItem | null>(null)
 
@@ -11,6 +12,16 @@ const confirmRemove = () => {
   removeItem(itemToRemove.value.id)
   itemToRemove.value = null
 }
+
+const checkout = () => {
+  clearCart()
+  addToast({
+    title: 'ชำระเงินเสร็จสิ้น',
+    description: 'ขอบคุณที่ใช้บริการของเรา',
+    color: 'success',
+  })
+}
+
 </script>
 
 <template>
@@ -55,7 +66,7 @@ const confirmRemove = () => {
                 :aria-label="`ลดจำนวน ${item.title}`"
                 @click="updateQuantity(item.id, item.quantity - 1)"
               >
-                −
+                -
               </button>
               <span>{{ item.quantity }}</span>
               <button
@@ -90,6 +101,9 @@ const confirmRemove = () => {
       />
 
       <p class="cart-total">รวมทั้งหมด: ${{ totalPrice.toFixed(2) }}</p>
+      <button type="button" class="checkout-button" @click="checkout">
+        ชำระเงิน
+      </button>
     </template>
   </section>
 </template>
@@ -230,6 +244,18 @@ const confirmRemove = () => {
   text-align: right;
   font-size: 1.25rem;
   font-weight: bold;
+}
+
+.checkout-button {
+  display: block;
+  margin: 16px 0 0 auto;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 6px;
+  background: #16a34a;
+  color: white;
+  font: inherit;
+  cursor: pointer;
 }
 
 @media (max-width: 760px) {

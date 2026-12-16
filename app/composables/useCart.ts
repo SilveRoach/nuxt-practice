@@ -49,5 +49,9 @@ export const useCart = () => {
     }
   }
 
-  return { items, itemCount, totalPrice, addItem, removeItem, updateQuantity }
+  const clearCart = () => {
+    items.value = []
+  }
+
+  return { items, itemCount, totalPrice, addItem, removeItem, updateQuantity, clearCart }
 }
