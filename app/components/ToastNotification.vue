@@ -26,7 +26,7 @@ const { currentToast, clear } = useToast()
 .toast {
   position: fixed;
   z-index: 1000;
-  top: 20px;
+  top: 100px;
   right: 20px;
   display: flex;
   width: min(360px, calc(100vw - 40px));

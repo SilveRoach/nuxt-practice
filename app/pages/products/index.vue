@@ -10,7 +10,10 @@ const filteredProducts = computed(() => {
     product.title.toLowerCase().includes(query),
   );
 });
+
 </script>
+
+
 
 <template>
     <div class="product-page">

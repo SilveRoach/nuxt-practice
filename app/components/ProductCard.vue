@@ -1,11 +1,27 @@
 <script setup lang="ts">
 import type { CartProduct } from '~/composables/useCart'
 
-defineProps<{
+const props = defineProps<{
   product: CartProduct
 }>()
 
-const { addItem } = useCart()
+const { items, addItem } = useCart()
+const toast = useToast()
+
+const productQuantity = computed(() =>
+  items.value.find((item) => item.id === props.product.id)?.quantity ?? 0,
+)
+
+const addProductToCart = () => {
+  if (productQuantity.value > 0) return
+
+  addItem(props.product)
+  toast.add({
+    title: 'สำเร็จ!',
+    description: 'สินค้าได้ถูกเพิ่มไปยังตะกร้าแล้ว',
+    color: 'success',
+  })
+}
 </script>
 
 <template>
@@ -22,6 +38,14 @@ const { addItem } = useCart()
       <span class="category">{{ product.category }}</span>
       <p class="price">${{ product.price }}</p>
     </div>
+    <button
+      class="add-to-cart"
+      type="button"
+      :disabled="productQuantity > 0"
+      @click="addProductToCart"
+    >
+      {{ productQuantity > 0 ? 'เพิ่มสินค้าแล้ว' : 'ใส่ตะกร้า' }}
+    </button>
   </article>
 </template>
 
@@ -104,6 +128,8 @@ const { addItem } = useCart()
 }
 
 .add-to-cart {
+  width: 100%;
+  margin-top: 12px;
   padding: 10px 12px;
   border: 0;
   border-radius: 6px;
@@ -115,6 +141,16 @@ const { addItem } = useCart()
 
 .add-to-cart:hover {
   background: #0b5523;
+}
+
+.add-to-cart:disabled {
+  background: #6b7280;
+  cursor: not-allowed;
+}
+
+.add-to-cart:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
 }
 
 @media (max-width: 480px) {

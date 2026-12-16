@@ -1,9 +1,20 @@
 <script setup lang="ts">
+import type { CartItem } from '~/composables/useCart'
+
 const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
+
+const itemToRemove = ref<CartItem | null>(null)
+
+const confirmRemove = () => {
+  if (!itemToRemove.value) return
+
+  removeItem(itemToRemove.value.id)
+  itemToRemove.value = null
+}
 </script>
 
 <template>
-    <div>
+    <div class="cart-title">
       <h1>ตะกร้าสินค้า ({{ itemCount }})</h1>
     </div>
 
@@ -63,7 +74,7 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
             <button
               type="button"
               class="remove-button"
-              @click="removeItem(item.id)"
+              @click="itemToRemove = item"
             >
               ลบ
             </button>
@@ -71,12 +82,27 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
         </article>
       </div>
 
+      <ConfirmationPopup
+        v-if="itemToRemove"
+        :item-name="itemToRemove.title"
+        @confirm="confirmRemove"
+        @cancel="itemToRemove = null"
+      />
+
       <p class="cart-total">รวมทั้งหมด: ${{ totalPrice.toFixed(2) }}</p>
     </template>
   </section>
 </template>
 
 <style scoped>
+
+.cart-title {
+  max-width: 1100px;
+  margin: 0 auto 30px;
+  padding: 0 30px;
+  text-align: left;
+}
+
 .cart-page {
   max-width: 1100px;
   margin: 0 auto;
@@ -118,6 +144,10 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
   text-align: right;
 }
 
+.cart-header span:nth-child(3) {
+  text-align: center;
+}
+
 .cart-item {
   gap: 20px;
   padding: 16px;
@@ -156,6 +186,10 @@ const { items, itemCount, totalPrice, removeItem, updateQuantity } = useCart()
 
 .unit-price {
   white-space: nowrap;
+}
+
+.quantity-cell {
+  justify-content: center;
 }
 
 .quantity-controls {

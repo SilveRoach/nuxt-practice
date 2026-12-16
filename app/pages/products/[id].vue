@@ -1,6 +1,6 @@
 <script setup>
 const route = useRoute()
-const { data: product, pending, error } = await useFetch(`https://fakestoreapi.com/products/${route.params.id}`)
+const { data: product, pending, error } = await useLazyFetch(`https://fakestoreapi.com/products/${route.params.id}`)
 const { items, addItem } = useCart()
 const toast = useToast()
 const router = useRouter()
@@ -48,7 +48,16 @@ const starStates = computed(() => {
       ← กลับไปหน้าก่อนหน้า
     </button>
 
-    <p v-if="pending">กำลังโหลดรายละเอียดสินค้า...</p>
+    <div v-if="pending" class="product-detail skeleton" aria-busy="true">
+      <div class="skeleton-image"></div>
+       <div class="skeleton-info">
+        <div class="skeleton-line skeleton-category"></div>
+        <div class="skeleton-line skeleton-title"></div>
+        <div class="skeleton-line skeleton-price"></div>
+       <div class="skeleton-line skeleton-description"></div>
+      </div>
+    </div>
+
     <p v-else-if="error">ไม่สามารถโหลดรายละเอียดสินค้าได้ กรุณาลองใหม่อีกครั้ง</p>
     <p v-else-if="!product">ไม่พบสินค้านี้</p>
 
@@ -217,4 +226,35 @@ const starStates = computed(() => {
     grid-template-columns: 1fr;
   }
 }
+
+.skeleton-image,
+.skeleton-line {
+  background: #e5e7eb;
+  border-radius: 6px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-image {
+  min-height: 300px;
+}
+
+.skeleton-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skeleton-line {
+  height: 18px;
+}
+
+.skeleton-category { width: 30%; }
+.skeleton-title { width: 80%; height: 32px; }
+.skeleton-price { width: 25%; height: 24px; }
+.skeleton-description { width: 100%; height: 100px; }
+
+@keyframes pulse {
+  50% { opacity: 0.45; }
+}
+
 </style>
